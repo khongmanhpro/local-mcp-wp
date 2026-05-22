@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "local-wp-mcp": {
+      "command": "node",
+      "args": [
+        "/Users/khongmanh/Desktop/local-wp-mcp/dist/index.js"
+      ],
+      "env": {
+        "LOG_LEVEL": "info",
+        "LOCAL_WP_PROJECT_ROOT": "/Users/khongmanh/Local Sites/workmanksc"
+      }
+    }
+  }
+}
