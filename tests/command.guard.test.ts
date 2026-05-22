@@ -30,3 +30,27 @@ describe("WP-CLI adapter", () => {
     expect(result.stderr).toMatch(/not found/i);
   });
 });
+
+describe("guard fix: wc product and plugin management", () => {
+  it("allows wc product list", () => {
+    expect(validateWpCliArgs(["wc", "product", "list"]).allowed).toBe(true);
+    expect(validateWpCliArgs(["wc", "product", "list", "--format=json"]).allowed).toBe(true);
+  });
+
+  it("blocks wc product delete and wc product update", () => {
+    expect(validateWpCliArgs(["wc", "product", "delete", "123"]).allowed).toBe(false);
+    expect(validateWpCliArgs(["wc", "product", "update", "123"]).allowed).toBe(false);
+    expect(validateWpCliArgs(["wc", "product"]).allowed).toBe(false);
+  });
+
+  it("allows plugin activate and deactivate", () => {
+    expect(validateWpCliArgs(["plugin", "activate", "contact-form-7"]).allowed).toBe(true);
+    expect(validateWpCliArgs(["plugin", "deactivate", "contact-form-7"]).allowed).toBe(true);
+  });
+
+  it("blocks other plugin subcommands", () => {
+    expect(validateWpCliArgs(["plugin", "install", "something"]).allowed).toBe(false);
+    expect(validateWpCliArgs(["plugin", "delete", "something"]).allowed).toBe(false);
+    expect(validateWpCliArgs(["plugin", "update", "something"]).allowed).toBe(false);
+  });
+});

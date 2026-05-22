@@ -5,10 +5,12 @@ export interface CommandValidation {
 
 const allowedCommands = new Set([
   "plugin list",
+  "plugin activate",
+  "plugin deactivate",
   "theme list",
   "option get",
   "post list",
-  "wc product",
+  "wc product list",
   "cache flush",
   "rewrite flush",
 ]);
@@ -30,10 +32,13 @@ export function validateWpCliArgs(args: string[]): CommandValidation {
     return { allowed: false, reason: "WP-CLI command must include at least two arguments" };
   }
 
-  const [root, subcommand] = args;
-  const signature = root === "wc" && subcommand === "product"
-    ? `${root} ${subcommand}`
-    : `${root} ${subcommand}`;
+  const [root, subcommand, action] = args;
+
+  // "wc product" requires a 3rd arg to identify the subcommand (list vs delete etc.)
+  const signature =
+    root === "wc" && subcommand === "product"
+      ? `wc product ${action ?? ""}`.trim()
+      : `${root} ${subcommand}`;
 
   if (allowedCommands.has(signature)) {
     return { allowed: true };
