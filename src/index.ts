@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { config } from "./config.js";
 import { FilesystemAdapter } from "./adapters/filesystem.adapter.js";
 import { LocalWpAdapter } from "./adapters/localwp.adapter.js";
+import { RestApiAdapter } from "./adapters/rest-api.adapter.js";
 import { WpCliAdapter } from "./adapters/wp-cli.adapter.js";
 import { createPathGuard } from "./guards/path.guard.js";
 import { logger, logError } from "./utils/logger.js";
@@ -50,6 +51,14 @@ async function main(): Promise<void> {
     config.localRuntime.phpIni,
   );
   const localWp = new LocalWpAdapter(config, fs);
+  const restApi =
+    config.rest.user && config.rest.appPassword
+      ? new RestApiAdapter(config.rest.url, config.rest.user, config.rest.appPassword)
+      : null;
+
+  if (!restApi) {
+    logger.warn("WP_REST_USER or WP_REST_APP_PASSWORD not set - REST API tools will return errors");
+  }
 
   const server = new McpServer({
     name: config.server.name,

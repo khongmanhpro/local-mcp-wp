@@ -10,6 +10,9 @@ const wpRoot = join(projectRoot, "app", "public");
 const wpContentPath = join(wpRoot, "wp-content");
 const childThemePath = join(wpContentPath, "themes", "workmanjsc-child");
 const localRuntime = discoverLocalWpRuntime({ projectRoot });
+const wpRestUrl = process.env.WP_REST_URL ?? "http://workmanksc.local";
+const wpRestUser = process.env.WP_REST_USER ?? null;
+const wpRestAppPassword = process.env.WP_REST_APP_PASSWORD ?? null;
 
 export const config = {
   projectRoot,
@@ -23,6 +26,11 @@ export const config = {
   logsPath: join(projectRoot, "logs"),
   backupRoot: join(projectRoot, ".mcp-backups"),
   localRuntime,
+  rest: {
+    url: wpRestUrl,
+    user: wpRestUser,
+    appPassword: wpRestAppPassword,
+  },
   server: {
     name: "local-wp-mcp",
     version: "0.1.0",
