@@ -8,8 +8,10 @@ import { RestApiAdapter } from "./adapters/rest-api.adapter.js";
 import { WpCliAdapter } from "./adapters/wp-cli.adapter.js";
 import { createPathGuard } from "./guards/path.guard.js";
 import { logger, logError } from "./utils/logger.js";
+import { registerActivatePluginTool } from "./tools/activate-plugin.tool.js";
 import { registerGetProjectStructureTool } from "./tools/get-project-structure.tool.js";
 import { registerGetDesignContextTool } from "./tools/get-design-context.tool.js";
+import { registerDeactivatePluginTool } from "./tools/deactivate-plugin.tool.js";
 import { registerDiagnoseWpCliTool } from "./tools/diagnose-wp-cli.tool.js";
 import { registerGetRecentLogsTool } from "./tools/get-recent-logs.tool.js";
 import { registerGetWpConfigSummaryTool } from "./tools/get-wp-config-summary.tool.js";
@@ -99,6 +101,8 @@ async function main(): Promise<void> {
   registerCreateProductTool(server, restApi);
   registerUpdateProductTool(server, restApi);
   registerDeleteProductTool(server, restApi);
+  registerActivatePluginTool(server, wpcli);
+  registerDeactivatePluginTool(server, wpcli);
 
   await server.connect(new StdioServerTransport());
   logger.info("local-wp-mcp ready on stdio");
