@@ -20,6 +20,8 @@ import { registerListProductsTool } from "./tools/list-products.tool.js";
 import { registerListThemesTool } from "./tools/list-themes.tool.js";
 import { registerBackupThemeFileTool } from "./tools/backup-theme-file.tool.js";
 import { registerClearCacheTool } from "./tools/clear-cache.tool.js";
+import { registerCreatePostTool } from "./tools/create-post.tool.js";
+import { registerDeletePostTool } from "./tools/delete-post.tool.js";
 import { registerListBackupsTool } from "./tools/list-backups.tool.js";
 import { registerPatchThemeFileTool } from "./tools/patch-theme-file.tool.js";
 import { registerFinishEditSessionTool } from "./tools/finish-edit-session.tool.js";
@@ -28,6 +30,7 @@ import { registerPrepareEditSessionTool } from "./tools/prepare-edit-session.too
 import { registerReadThemeFileTool } from "./tools/read-theme-file.tool.js";
 import { registerRestoreBackupTool } from "./tools/restore-backup.tool.js";
 import { registerSearchSiteFilesTool } from "./tools/search-site-files.tool.js";
+import { registerUpdatePostTool } from "./tools/update-post.tool.js";
 import { registerWriteThemeFileTool } from "./tools/write-theme-file.tool.js";
 import { registerWpCliLocalTool } from "./tools/wp-cli-local.tool.js";
 
@@ -87,6 +90,9 @@ async function main(): Promise<void> {
   registerGetWpStatusTool(server, wpcli);
   registerListPostsTool(server, wpcli);
   registerListProductsTool(server, wpcli);
+  registerCreatePostTool(server, restApi);
+  registerUpdatePostTool(server, restApi);
+  registerDeletePostTool(server, restApi);
 
   await server.connect(new StdioServerTransport());
   logger.info("local-wp-mcp ready on stdio");
