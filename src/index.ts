@@ -61,7 +61,7 @@ async function main(): Promise<void> {
   );
   const localWp = new LocalWpAdapter(config, fs);
   const restApi =
-    config.rest.user && config.rest.appPassword
+    config.rest.url && config.rest.user && config.rest.appPassword
       ? new RestApiAdapter(config.rest.url, config.rest.user, config.rest.appPassword)
       : null;
 

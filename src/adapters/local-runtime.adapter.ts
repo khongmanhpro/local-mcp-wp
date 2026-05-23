@@ -1,6 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { homedir } from "node:os";
+import { arch, homedir } from "node:os";
 import { join, resolve } from "node:path";
+
+// Local stores binaries under darwin-arm64 (Apple Silicon) or darwin-x86_64 (Intel)
+const ARCH_SLUG = arch() === "arm64" ? "darwin-arm64" : "darwin-x86_64";
 
 export interface LocalRuntimeDiscoveryOptions {
   projectRoot: string;
@@ -87,7 +90,7 @@ function findPhpBin(appSupport: string, version: string | null): string | null {
     .filter((name) => name.startsWith(`php-${version}`))
     .sort()
     .at(-1);
-  return match ? firstExisting([join(servicesPath, match, "bin/darwin-arm64/bin/php")]) : null;
+  return match ? firstExisting([join(servicesPath, match, `bin/${ARCH_SLUG}/bin/php`)]) : null;
 }
 
 function findNewestPhpBin(appSupport: string): string | null {
@@ -97,7 +100,7 @@ function findNewestPhpBin(appSupport: string): string | null {
     .filter((name) => name.startsWith("php-"))
     .sort()
     .reverse();
-  return firstExisting(matches.map((name) => join(servicesPath, name, "bin/darwin-arm64/bin/php")));
+  return firstExisting(matches.map((name) => join(servicesPath, name, `bin/${ARCH_SLUG}/bin/php`)));
 }
 
 function getServiceVersion(site: LocalSiteMetadata, serviceName: string): string | null {

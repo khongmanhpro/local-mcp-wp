@@ -1,16 +1,15 @@
-import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { discoverLocalWpRuntime } from "./adapters/local-runtime.adapter.js";
 
 const projectRoot = resolve(
   process.env.LOCAL_WP_PROJECT_ROOT ??
-    join(homedir(), "Local Sites", "workmanksc"),
+    (() => { throw new Error("LOCAL_WP_PROJECT_ROOT env var is required"); })(),
 );
 const wpRoot = join(projectRoot, "app", "public");
 const wpContentPath = join(wpRoot, "wp-content");
 const childThemePath = join(wpContentPath, "themes", "workmanjsc-child");
 const localRuntime = discoverLocalWpRuntime({ projectRoot });
-const wpRestUrl = process.env.WP_REST_URL ?? "http://workmanksc.local";
+const wpRestUrl = process.env.WP_REST_URL ?? null;
 const wpRestUser = process.env.WP_REST_USER ?? null;
 const wpRestAppPassword = process.env.WP_REST_APP_PASSWORD ?? null;
 
