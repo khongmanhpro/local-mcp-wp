@@ -16,6 +16,7 @@ export class WpCliAdapter {
     private readonly phpBin?: string | null,
     private readonly wpCliPhar?: string | null,
     private readonly phpIni?: string | null,
+    private readonly mysqlSocket?: string | null,
   ) {}
 
   async run(args: string[], opts: { json?: boolean } = {}): Promise<WpCliResult> {
@@ -37,8 +38,9 @@ export class WpCliAdapter {
     const commandArgs = this.phpBin && this.wpCliPhar
       ? [
           ...(this.phpIni ? ["-c", this.phpIni] : []),
-          "-d",
-          "error_reporting=24575",
+          "-d", "error_reporting=24575",
+          "-d", "memory_limit=512M",
+          ...(this.mysqlSocket ? ["-d", `mysqli.default_socket=${this.mysqlSocket}`] : []),
           this.wpCliPhar,
           ...finalArgs,
         ]

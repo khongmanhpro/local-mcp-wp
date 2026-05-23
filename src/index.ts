@@ -57,6 +57,7 @@ async function main(): Promise<void> {
     config.localRuntime.phpBin,
     config.localRuntime.wpCliPhar,
     config.localRuntime.phpIni,
+    config.localRuntime.mysqlSocket,
   );
   const localWp = new LocalWpAdapter(config, fs);
   const restApi =

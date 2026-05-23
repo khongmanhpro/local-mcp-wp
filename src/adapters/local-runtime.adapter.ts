@@ -23,6 +23,7 @@ export interface LocalWpRuntime {
   phpBin: string | null;
   phpIni: string | null;
   mysqlPort: number | null;
+  mysqlSocket: string | null;
 }
 
 export function discoverLocalWpRuntime(options: LocalRuntimeDiscoveryOptions): LocalWpRuntime {
@@ -50,6 +51,7 @@ export function discoverLocalWpRuntime(options: LocalRuntimeDiscoveryOptions): L
       site ? join(appSupport, "run", site.id, "conf/php/php.ini") : null,
     ]),
     mysqlPort: site ? getMysqlPort(site) : null,
+    mysqlSocket: site ? firstExisting([join(appSupport, "run", site.id, "mysql/mysqld.sock")]) : null,
   };
 }
 
